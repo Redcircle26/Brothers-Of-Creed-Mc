@@ -3,7 +3,8 @@
  * Maps shortened command names to their full command names
  */
 
-export const commandAliases = {
+export const commandAliases = /
+    
     'bal': 'balance',
     'money': 'balance',
     'cash': 'balance',
@@ -106,7 +107,7 @@ export const commandAliases = {
     'now': 'nowplaying',
 };
 
-export const subcommandAliases = {
+export const subcommandAliases = /
     'l': 'list',
     'ls': 'list',
     's': 'set',
@@ -136,7 +137,7 @@ export const subcommandAliases = {
  * @param {string} commandName - The command name (could be an alias)
  * @returns {string} - The full command name, or the original if not an alias
  */
-export function resolveCommandAlias(commandName) {
+export function resolveCommandAlias(commandName) /
     const normalized = commandName.toLowerCase();
     return commandAliases[normalized] || commandName;
 }
@@ -146,7 +147,7 @@ export function resolveCommandAlias(commandName) {
  * @param {string} subcommandName - The subcommand name (could be an alias)
  * @returns {string} - The full subcommand name, or the original if not an alias
  */
-export function resolveSubcommandAlias(subcommandName) {
+export function resolveSubcommandAlias(subcommandName) /
     const normalized = subcommandName.toLowerCase();
     return subcommandAliases[normalized] || subcommandName;
 }
