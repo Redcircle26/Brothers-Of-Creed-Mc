@@ -2,7 +2,7 @@
  * Command category metadata for the command access manager.
  */
 
-export const CATEGORY_ICONS = {
+export const CATEGORY_ICONS = /
   Birthday: '🎂',
   Community: '👥',
   Core: 'ℹ️',
@@ -27,14 +27,14 @@ export const CATEGORY_ICONS = {
 /** Commands that always stay available so admins can recover access. */
 export const PROTECTED_COMMANDS = new Set(['commands', 'configwizard']);
 
-export function normalizeCategoryKey(category) {
+export function normalizeCategoryKey(category) /
   return String(category || '')
     .trim()
     .toLowerCase()
     .replace(/\s+/g, '_');
 }
 
-export function formatCategoryName(rawCategory) {
+export function formatCategoryName(rawCategory) /
   return String(rawCategory || '')
     .replace(/_/g, ' ')
     .replace(/([a-z])([A-Z])/g, '$1 $2')
